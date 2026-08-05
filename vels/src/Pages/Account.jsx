@@ -3,9 +3,12 @@ import { supabase } from "../../utils/supabase";
 import { GoPencil } from "react-icons/go";
 import { setUser } from "../redux/reducer";
 import { useDispatch } from "react-redux";
-
+import { useNavigate } from "react-router";
+import { useSelector } from 'react-redux'
 
 function Account() {
+  const { user } = useSelector((state) => state.user)
+  const navigate = useNavigate()
   const [profileData, setProfileData] = useState(null);
   const [passwordModalOpen, setPasswordModalOpen] = useState(false);
   const [nameModalOpen, setNameModalOpen] = useState(false);
@@ -18,6 +21,7 @@ function Account() {
   const [nameForm, setNameForm] = useState('');
   const [nameMessage, setNameMessage] = useState('');
   const dispatch = useDispatch();
+  const [settings, setSettings] = useState(false)
 
   useEffect(() => {
     async function loadProfile() {
@@ -103,13 +107,19 @@ function Account() {
     setNameMessage('');
   };
 
+  const signOut = async () => {
+    await supabase.auth.signOut()
+    localStorage.clear()
+    navigate('/vels/')
+  }
+
   return (
     <section className="account-center">
       <div className="profile-card">
         <div className="profile-avatar">
           <img
-            src={profileData?.avatar_url || '/default-avatar.png'}
-            alt={profileData?.username ? `${profileData.username} avatar` : 'User avatar'}
+            src={user?.avatar_url || '/default-avatar.png'}
+            alt={user?.username ? `${user.username} avatar` : 'User avatar'}
           />
         </div>
 
@@ -118,21 +128,23 @@ function Account() {
             <h2>
               {profileData?.username || 'Anonymous User'}
               <GoPencil
-                style={{ width: '30px', height: '30px', cursor: 'pointer' }}
+                style={{ width: '30px', height: '30px', cursor: 'pointer', marginLeft: '5px' }}
                 onClick={() => {
                   setNameForm(profileData?.username || '');
                   setNameModalOpen(true);
                 }}
               />
             </h2>
+            <p>Username:{profileData?.userlink}</p>
             <p className="profile-title">Portal member</p>
           </div>
 
           <div className="profile-fields">
-            <button type="button" className="btn password-button" onClick={() => setPasswordModalOpen(true)}>
-              Change password
+            <button type="button" className="btn password-button" onClick={() => setSettings(true)}>
+              Settings
             </button>
           </div>
+
         </div>
       </div>
 
@@ -156,6 +168,32 @@ function Account() {
               <button type="button" className="btn" onClick={saveName}>
                 Save name
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {settings && (
+        <div className="modal-backdrop" onClick={() => setSettings(false)}>
+          <div className="modal-card" style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}} onClick={(event) => event.stopPropagation()}>
+            <h3>Settings</h3>
+            
+            <div className="profile-fields" style={{marginBottom: '20px'}}>
+              <button type="button" className="btn password-button" onClick={() => {setNameModalOpen(true); setSettings(false)}}>
+                Change Name
+              </button>
+            </div>
+            <div className="profile-fields">
+              <button type="button" className="btn password-button" onClick={() => {setPasswordModalOpen(true); setSettings(false)}}>
+                Change password
+              </button>
+            </div>
+            {nameMessage && <p className="modal-message">{nameMessage}</p>}
+            <div className="modal-actions">
+              <button type="button" className="btn secondary" onClick={() => setSettings(false)}>
+                Close
+              </button>
+
             </div>
           </div>
         </div>

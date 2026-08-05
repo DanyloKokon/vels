@@ -251,25 +251,99 @@ section {
   margin: 0;
 }
 
-.signin-link a {
-  color: var(--accent);
-  text-decoration: none;
+.course-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  width: 90vw;
+}
+
+.course-card {
+  width: min(100%, 720px);
+  background: var(--bg);
+  border: 2px solid var(--accent-border);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+
+.course-card h2 {
+  margin: 0 0 24px;
+  color: var(--text-h);
+  font-size: 28px;
+}
+
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.course-form label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text);
   font-weight: 600;
-  transition: color 0.3s;
 }
 
-.signin-link a:hover {
-  text-decoration: underline;
+.course-form textarea,
+.course-form input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-@media (max-width: 768px) {
-  .signup-container {
-    padding: 15px;
-    min-height: auto;
-    align-items: flex-start;
-    padding-top: 40px;
-  }
+.course-form textarea {
+  min-height: 160px;
+  resize: vertical;
+}
 
+.course-form textarea:focus,
+.course-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 99, 255, 0.18);
+}
+
+.submit-btn {
+  width: fit-content;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.message-text {
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.message-text.error {
+  color: #fca5a5;
+}
+
+.message-text.success {
+  color: #8fd19e;
+}
   .signup-card {
     padding: 30px 20px;
     border-radius: 10px;

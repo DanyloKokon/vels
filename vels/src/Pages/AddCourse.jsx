@@ -1,62 +1,104 @@
 import { useState } from "react";
-import { useDispatch } from 'react-redux';
-import { nanoid } from 'nanoid'
-import { createCourse } from "../redux/reducer";
-import { useNavigate } from "react-router";
+import { supabase } from "../../utils/supabase";
 
 function AddCourse() {
-    const [itemName, setItemName] = useState('');
-    const [lessonName, setLN] = useState('')
-    const [itemPrice, setItemPrice] = useState('');
-    const navigate = useNavigate()
-    const dispatch = useDispatch();
+    const [postText, setPostText] = useState('')
+    const [postImg, setPostImg] = useState('')
+    const [loading, setLoading] = useState(false)
+    const [message, setMessage] = useState('')
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (itemName && itemPrice && lessonName) {
-            dispatch(createCourse({ title: itemName, progress: parseFloat(itemPrice), lessons: [{id: nanoid(), title: lessonName, isCompleted: false, xp: 10}] }));
-            
-            setItemName('');
-            setItemPrice('');
-            setLN('')
-            localStorage.clear();
-             navigate('/')
+    const handleCreatePost = async (e) => {
+        e.preventDefault()
+        setLoading(true)
+        setMessage('')
+
+        try {
+            // 1. Get the currently logged-in user session
+            const { data: { user }, error: userError } = await supabase.auth.getUser()
+
+            if (userError || !user) {
+                throw new Error('You must be logged in to create a post.')
+            }
+
+            // 2. Fetch the user's username from your profiles table
+            const { data: profile, error: profileError } = await supabase
+                .from('profiles')
+                .select('username')
+                .eq('id', user.id)
+                .single()
+
+            if (profileError || !profile) {
+                throw new Error('Could not find user profile username.')
+            }
+
+            // 3. Insert the new post into the posts table
+            const { error: insertError } = await supabase
+                .from('posts')
+                .insert([
+                    {
+                        user_id: user.id,
+                        username: profile.username,
+                        post_text: postText,
+                        post_img: postImg ? postImg : null, // If empty string, save as null
+                        post_like_count: 0 // Starts at 0 by default
+                    }
+                ])
+
+            if (insertError) throw insertError
+
+            // Success! Clear form
+            setMessage('Post created successfully!')
+            setPostText('')
+            setPostImg('')
+
+        } catch (error) {
+            console.error('Error creating post:', error.message)
+            setMessage(`Error: ${error.message}`)
+        } finally {
+            setLoading(false)
         }
-    };
+    }
 
-    return ( <div style={{width: "92vw"}}>
-         <form onSubmit={handleSubmit}>
-            <h2 style={{ marginTop: 0 }}>Add New Item</h2>
-            <input 
-                type="text" 
-                name="itemName" 
-                placeholder="Course Name" 
-                value={itemName} 
-                onChange={(e) => setItemName(e.target.value)} 
-                required
-            />
-            <input 
-                type="number" 
-                name="itemPrice" 
-                placeholder="Course Progress" 
-                value={itemPrice} 
-                onChange={(e) => setItemPrice(e.target.value)}
-                step="0.01"
-                min="0"
-                required
-            />
-            <input 
-                type="text" 
-                name='Ammount' 
-                placeholder='Lesson Name' 
-                value={lessonName} 
-                onChange={(e) => setLN(e.target.value)}
-                min="1"
-                required
-            />
-            <button type="submit">Add Item</button>
-        </form>
-    </div> );
-}
+    return (
+        <div className="course-page">
+            <div className="course-card">
+                <h2>Create a New Post</h2>
+
+                <form onSubmit={handleCreatePost} className="course-form">
+                    <div>
+                        <label>Post Text:</label>
+                        <textarea
+                            value={postText}
+                            onChange={(e) => setPostText(e.target.value)}
+                            placeholder="What's on your mind?"
+                            required
+                            rows="5"
+                        />
+                    </div>
+
+                    <div>
+                        <label>Image URL (Optional):</label>
+                        <input
+                            type="url"
+                            value={postImg}
+                            onChange={(e) => setPostImg(e.target.value)}
+                            placeholder="https://example.com/image.jpg"
+                        />
+                    </div>
+
+                    <button type="submit" disabled={loading} className="submit-btn">
+                        {loading ? 'Posting...' : 'Publish Post'}
+                    </button>
+                </form>
+
+                {message && (
+                    <p className={`message-text ${message.includes('Error') ? 'error' : 'success'}`}>
+                        {message}
+                    </p>
+                )}
+            </div>
+        </div>
+    )};
+
 
 export default AddCourse;

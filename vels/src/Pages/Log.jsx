@@ -17,15 +17,18 @@ function Log() {
                 email: emailUs,
                 password: passwordUs
             })
+            if(!error) {
+                dispatch(setLog(true))
+            }
         }
-      
+    
     
 
 
     const handleSubmit = (e) => {
         e.preventDefault()
         Login()
-        dispatch(setLog(true)),
+       
         navigate('/vels/account')
     }
 

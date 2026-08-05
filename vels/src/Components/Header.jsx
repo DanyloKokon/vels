@@ -15,7 +15,7 @@ function Header() {
             <p>Hi, {user.username}!</p>
 
             <CiUser/>
-        </div> : <Link className='signup-submit-btn' to='/login-page'>Login</Link>}
+        </div> : null}
     </header> );
 }
 

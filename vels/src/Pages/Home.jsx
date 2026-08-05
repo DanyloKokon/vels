@@ -1,30 +1,39 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchCoursesList } from '../redux/reducer'
+import { supabase } from "../../utils/supabase";
 import Lesson from '../Components/Lesson';
 
 function Home() {
-    const dispatch = useDispatch()
-    const { coursesList, status } = useSelector((state) => state.courses)
+    
+  const [data, setData] = useState(null)
 
     
-
+    
     useEffect(() => {
-        if (status === 'idle') {
-            dispatch(fetchCoursesList())
+        async function fetchPosts() {
+            const { data, error } = await supabase
+                .from('posts')
+                .select('username, post_text, post_img, post_like_count, created_at')
+
+            if (error) {
+                console.error('Error fetching posts:', error)
+                return
+            }
+
+            setData(data)
         }
-    }, [dispatch, status])
+
+        fetchPosts()
+    }, [])
+
+ 
 
     return (<>
         <div className='menu-list'>
-            {coursesList && coursesList.map((couse) => {
+            {data && data.map((it) => {
                 return   <li className='menu-item'>
-                    <h3>{couse.title}</h3>
-                    <input className='range' type="range" name="" value={couse.progress} readOnly />
-                    <p>Progress: {couse.progress}%</p>
-                    <div>
-                        <Lesson pr={couse.progress} course={couse.lessons} />
-                    </div>
+                    <p>{it.post_text}</p>
                 </li >
             })}
         </div >
