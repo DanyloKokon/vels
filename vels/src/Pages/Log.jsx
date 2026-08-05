@@ -26,7 +26,7 @@ function Log() {
         e.preventDefault()
         Login()
         dispatch(setLog(true)),
-        navigate('/')
+        navigate('/vels/account')
     }
 
   
@@ -65,7 +65,7 @@ function Log() {
                     </button>
                 </form>
                 <p className="signin-link">
-                    Don't have an account? <a href="/Vels/account/signup-page">Sign Up Here</a>
+                    Don't have an account? <a href="/vels/account/signup-page">Sign Up Here</a>
                 </p>
             </div>
         </div>

@@ -25,7 +25,7 @@ function SignUp() {
         e.preventDefault()
         SignUp()
        
-        navigate('/')
+        navigate('/vels/account/login-page')
     }
 
   
@@ -68,7 +68,7 @@ function SignUp() {
                     </button>
                 </form>
                 <p className="signin-link">
-                     Do have an account? <a href="/Vels/account/login-page">Login Here</a>
+                     Do have an account? <a href="/vels/account/login-page">Login Here</a>
                 </p>
             </div>
         </div>
