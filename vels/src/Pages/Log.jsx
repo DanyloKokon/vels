@@ -9,6 +9,7 @@ function Log() {
     
     const [emailUs, setUsEmail] = useState('')
     const [passwordUs, setUsPass] = useState('')
+    const [status, setStatus] = useState('idle')
     const navigate = useNavigate()
 
     
@@ -35,10 +36,7 @@ function Log() {
   
 
     return (
-
-        
-
-        <div className="signup-container" style={{ minWidth: "1357px", width: "92vw" }}>
+        <div className="signup-container">
             <div className="signup-card">
                 <h1>Login</h1>
                 {/* {errorMsg && <div className="error-message">{errorMsg}</div>} */}

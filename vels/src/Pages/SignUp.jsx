@@ -5,30 +5,31 @@ import { supabase } from "../../utils/supabase";
 
 function SignUp() {
 
-    
     const [emailUs, setUsEmail] = useState('')
     const [passwordUs, setUsPass] = useState('')
+    const [status, setStatus] = useState('idle')
     const navigate = useNavigate()
 
     
         async function SignUp() {
-            const {data, error} = await supabase.auth.signUp({
+            setStatus('loading')
+            const { data, error } = await supabase.auth.signUp({
                 email: emailUs,
                 password: passwordUs
             })
+            if (!error) {
+                setStatus('success')
+                navigate('/account/login-page')
+            } else {
+                console.error(error)
+                setStatus('error')
+            }
         }
       
-    
-
-
     const handleSubmit = (e) => {
         e.preventDefault()
         SignUp()
-       
-        navigate('/account/login-page')
     }
-
-  
 
     return (
 
@@ -38,7 +39,7 @@ function SignUp() {
         //     <button >Submit</button>
         // </form></div>
 
-        <div className="signup-container" style={{ minWidth: "1357px", width: "92vw" }}>
+        <div className="signup-container">
             <div className="signup-card">
                 <h1>Sign Up</h1>
                 {/* {errorMsg && <div className="error-message">{errorMsg}</div>} */}

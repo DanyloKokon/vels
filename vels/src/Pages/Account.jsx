@@ -110,7 +110,7 @@ function Account() {
   const signOut = async () => {
     await supabase.auth.signOut()
     localStorage.clear()
-    navigate('/vels/')
+    navigate('/')
   }
 
   return (
@@ -186,6 +186,11 @@ function Account() {
             <div className="profile-fields">
               <button type="button" className="btn password-button" onClick={() => {setPasswordModalOpen(true); setSettings(false)}}>
                 Change password
+              </button>
+            </div>
+            <div className="profile-fields">
+              <button type="button" className="btn password-button" onClick={() => {signOut(); setSettings(false)}}>
+                Log out
               </button>
             </div>
             {nameMessage && <p className="modal-message">{nameMessage}</p>}

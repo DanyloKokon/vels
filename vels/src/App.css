@@ -526,6 +526,40 @@ section {
     padding: 24px 12px;
   }
 
+  .signup-container {
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-height: calc(100vh - 72px);
+    padding-top: 32px;
+  }
+
+  .signup-card {
+    padding: 28px;
+    border-radius: 18px;
+  }
+
+  .signup-card h1 {
+    font-size: 24px;
+  }
+
+  .signup-form {
+    gap: 14px;
+  }
+
+  .signup-form input {
+    padding: 14px 16px;
+    border-radius: 12px;
+  }
+
+  .signup-submit-btn {
+    width: 100%;
+    padding: 14px 18px;
+  }
+
+  .signin-link {
+    font-size: 14px;
+  }
+
   .course-card,
   .signup-card,
   .profile-card {
