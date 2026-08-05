@@ -20,13 +20,13 @@ function App() {
         <div style={{display: "flex", width: "100vw"}}>
           <SideBar></SideBar>
           <Routes>
-            <Route path="/vels/" element={<Home />}>
+            <Route path="/" element={<Home />}>
 
             </Route>
-            <Route path="/vels/account/signup-page" element={<SignUp />} />
-            <Route path="/vels/account/login-page" element={<Log />} />
-            <Route path="/vels/create-course" element={<AddCourse/>}/>
-            <Route path="/vels/account" element={<Account/>}/>
+            <Route path="/account/signup-page" element={<SignUp />} />
+            <Route path="/account/login-page" element={<Log />} />
+            <Route path="/create-course" element={<AddCourse/>}/>
+            <Route path="/account" element={<Account/>}/>
           </Routes>
         </div>
 

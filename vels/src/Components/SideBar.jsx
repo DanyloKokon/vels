@@ -13,8 +13,8 @@ function SideBar() {
     return (<div >
         <ul className='sideBar' style={{marginTop: 0}}>
         <Link className='btn' to='/vels/'>Home</Link>
-        {isLoggined? <Link className='btn' to='/vels/create-course'>Add Post</Link> : <Link onClick={notify} className='btn' to='/vels/account/login-page'>Create Course</Link>}
-        {isLoggined? <Link className='btn' to='/vels/account'>Account</Link> : <Link className='btn' to='/vels/account/signup-page'>Sign-up</Link>}
+        {isLoggined? <Link className='btn' to='/create-course'>Add Post</Link> : <Link onClick={notify} className='btn' to='/account/login-page'>Create Course</Link>}
+        {isLoggined? <Link className='btn' to='/account'>Account</Link> : <Link className='btn' to='/account/signup-page'>Sign-up</Link>}
         <ToastContainer  />
     </ul>
     {/* <form onSubmit={refresh}>
