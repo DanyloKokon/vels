@@ -12,7 +12,7 @@ function SideBar() {
 
     return (<div >
         <ul className='sideBar' style={{marginTop: 0}}>
-        <Link className='btn' to='/vels/'>Home</Link>
+        <Link className='btn' to='/'>Home</Link>
         {isLoggined? <Link className='btn' to='/create-course'>Add Post</Link> : <Link onClick={notify} className='btn' to='/account/login-page'>Create Course</Link>}
         {isLoggined? <Link className='btn' to='/account'>Account</Link> : <Link className='btn' to='/account/signup-page'>Sign-up</Link>}
         <ToastContainer  />
