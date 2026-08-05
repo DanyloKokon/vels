@@ -23,7 +23,7 @@ function AddCourse() {
             // 2. Fetch the user's username from your profiles table
             const { data: profile, error: profileError } = await supabase
                 .from('profiles')
-                .select('username')
+                .select('username, avatar_url')
                 .eq('id', user.id)
                 .single()
 
@@ -36,6 +36,7 @@ function AddCourse() {
                 .from('posts')
                 .insert([
                     {
+                        user_img: user.avatar_url,
                         user_id: user.id,
                         username: profile.username,
                         post_text: postText,

@@ -1,22 +1,25 @@
 import { useSelector } from 'react-redux'
-import { CiUser } from "react-icons/ci";
-import { Link } from 'react-router';
+import { CiUser } from 'react-icons/ci'
+import { GiHamburgerMenu } from 'react-icons/gi'
+import { IoMdClose } from 'react-icons/io'
 
+function Header({ isMenuOpen, toggleMenu }) {
+  const { isLoggined, user } = useSelector((state) => state.user)
 
-function Header() {
-    const { isLoggined, user } = useSelector((state) => state.user)
+  return (
+    <header className='header-bar'>
+      <button type='button' className='mobile-menu-toggle' onClick={toggleMenu} aria-label='Toggle menu'>
+        {isMenuOpen ? <IoMdClose /> : <GiHamburgerMenu />}
+      </button>
 
-        
-
-    return ( <header className='header-bar'>
-        
-        {isLoggined ?  <div style={{display: "flex", alignItems: "center", justifyContent: "center", gap: "10px"}}> 
-            
-            <p>Hi, {user.username}!</p>
-
-            <CiUser/>
-        </div> : null}
-    </header> );
+      {isLoggined ? (
+        <div className='header-user'>
+          <p>Hi, {user.username}!</p>
+          <CiUser />
+        </div>
+      ) : null}
+    </header>
+  )
 }
 
-export default Header;
+export default Header

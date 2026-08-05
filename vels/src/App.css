@@ -416,6 +416,32 @@ section {
   color: var(--text-h);
 }
 
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.post-author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(139, 99, 255, 0.16), rgba(17, 18, 26, 0.9));
+  color: var(--text-h);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.post-author-name {
+  color: var(--text-h);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 .menu-item p {
   font-size: 16px;
   margin: 8px 0;
@@ -461,6 +487,99 @@ section {
 
   .menu-item p {
     font-size: 13px;
+  }
+
+  .sideBar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px 8px;
+    gap: 8px;
+  }
+
+  .sideBar .btn {
+    flex: 1 1 calc(50% - 16px);
+    min-width: 120px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .header-bar {
+    padding: 12px 14px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .app-content {
+    width: 100%;
+  }
+
+  .course-page,
+  .signup-container,
+  .account-center {
+    padding: 24px 12px;
+  }
+
+  .course-card,
+  .signup-card,
+  .profile-card {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .course-form textarea,
+  .course-form input,
+  .signup-form input,
+  .profile-fields input {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .sideBar {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    width: 260px;
+    max-width: 80vw;
+    height: calc(100vh - 72px);
+    padding: 18px;
+    transform: translateX(-110%);
+    opacity: 0;
+    z-index: 40;
+    box-shadow: 10px 0 32px rgba(0, 0, 0, 0.25);
+    background: rgba(17, 18, 26, 0.98);
+  }
+
+  .sideBar.open {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .mobile-menu-overlay {
+    display: none;
+  }
+
+  .mobile-menu-overlay.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 35;
+  }
+
+  .app-layout {
+    position: relative;
   }
 }
 
@@ -892,18 +1011,104 @@ hr {
   
 }
 
-.sideBar{
+.sideBar {
   padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 0.5vh;
-  height: 90vh;
-  
-   background: linear-gradient(135deg, var(--accent-bg), rgba(170, 59, 255, 0.05));
+  height: calc(100vh - 80px);
+  background: linear-gradient(135deg, var(--accent-bg), rgba(170, 59, 255, 0.05));
   width: 8vw;
+  min-width: 90px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.sideBar.open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.app-layout {
+  display: flex;
+  width: 100vw;
+}
+
+.app-content {
+  flex: 1;
+  min-height: calc(100vh - 80px);
+}
+
+.mobile-menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 26px;
+}
+
+.mobile-menu-overlay {
+  display: none;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: inline-flex;
   }
 
-  .btn {
+  .header-bar {
+    justify-content: space-between;
+  }
+
+  .sideBar {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    width: 260px;
+    max-width: 80vw;
+    height: calc(100vh - 72px);
+    padding: 18px;
+    transform: translateX(-110%);
+    opacity: 0;
+    z-index: 40;
+    box-shadow: 10px 0 32px rgba(0, 0, 0, 0.25);
+    background: rgba(17, 18, 26, 0.98);
+  }
+
+  .sideBar.open {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .mobile-menu-overlay {
+    display: none;
+  }
+
+  .mobile-menu-overlay.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 35;
+  }
+
+  .app-layout {
+    position: relative;
+  }
+
+  .app-content {
+    width: 100%;
+  }
+}
+
+.btn {
   padding: 12px 20px;
   border: none;
   border-radius: 8px;
