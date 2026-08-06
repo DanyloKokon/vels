@@ -7,9 +7,10 @@ import { useNavigate } from "react-router";
 import { useSelector } from 'react-redux'
 
 function Account() {
-  const { user } = useSelector((state) => state.user)
+  const reduxUser = useSelector((state) => state.user.user)
   const navigate = useNavigate()
   const [profileData, setProfileData] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [passwordModalOpen, setPasswordModalOpen] = useState(false);
   const [nameModalOpen, setNameModalOpen] = useState(false);
   const [passwordForm, setPasswordForm] = useState({
@@ -25,19 +26,36 @@ function Account() {
 
   useEffect(() => {
     async function loadProfile() {
-      const { data: { user }, error: userError } = await supabase.auth.getUser();
-      if (userError || !user) return;
+      setLoading(true);
+
+      const { data: { user: authUser }, error: userError } = await supabase.auth.getUser();
+      if (userError || !authUser) {
+        setProfileData(null);
+        setLoading(false);
+        return;
+      }
 
       const { data, error } = await supabase
         .from('profiles')
         .select('username, avatar_url')
-        .eq('id', user.id)
-        .single();
+        .eq('id', authUser.id)
+        .maybeSingle();
 
-      if (!error) {
-        setProfileData(data);
-        dispatch(setUser(data));
+      if (!error && data) {
+        const normalizedProfile = {
+          ...data,
+          id: authUser.id,
+          username: data.username || authUser.user_metadata?.username || 'Anonymous User',
+          avatar_url: data.avatar_url || authUser.user_metadata?.avatar_url || '/default-avatar.png',
+        };
+
+        setProfileData(normalizedProfile);
+        dispatch(setUser(normalizedProfile));
+      } else {
+        setProfileData(null);
       }
+
+      setLoading(false);
     }
 
     loadProfile();
@@ -118,34 +136,43 @@ function Account() {
       <div className="profile-card">
         <div className="profile-avatar">
           <img
-            src={user?.avatar_url || '/default-avatar.png'}
-            alt={user?.username ? `${user.username} avatar` : 'User avatar'}
+            src={reduxUser?.avatar_url || profileData?.avatar_url || '/default-avatar.png'}
+            alt={reduxUser?.username || profileData?.username ? `${reduxUser?.username || profileData?.username} avatar` : 'User avatar'}
           />
         </div>
 
-        <div className="profile-info">
-          <div className="profile-heading">
-            <h2>
-              {profileData?.username || 'Anonymous User'}
-              <GoPencil
-                style={{ width: '30px', height: '30px', cursor: 'pointer', marginLeft: '5px' }}
-                onClick={() => {
-                  setNameForm(profileData?.username || '');
-                  setNameModalOpen(true);
-                }}
-              />
-            </h2>
-            <p>Username:{profileData?.userlink}</p>
-            <p className="profile-title">Portal member</p>
+        {loading ? (
+          <div className="profile-info">
+            <p>Loading profile...</p>
           </div>
+        ) : profileData ? (
+          <div className="profile-info">
+            <div className="profile-heading">
+              <h2>
+                {profileData?.username || 'Anonymous User'}
+                <GoPencil
+                  style={{ width: '30px', height: '30px', cursor: 'pointer', marginLeft: '5px' }}
+                  onClick={() => {
+                    setNameForm(profileData?.username || '');
+                    setNameModalOpen(true);
+                  }}
+                />
+              </h2>
+              <p>Username:{profileData?.userlink}</p>
+              <p className="profile-title">Portal member</p>
+            </div>
 
-          <div className="profile-fields">
-            <button type="button" className="btn password-button" onClick={() => setSettings(true)}>
-              Settings
-            </button>
+            <div className="profile-fields">
+              <button type="button" className="btn password-button" onClick={() => setSettings(true)}>
+                Settings
+              </button>
+            </div>
           </div>
-
-        </div>
+        ) : (
+          <div className="profile-info">
+            <p>No profile found.</p>
+          </div>
+        )}
       </div>
 
       {nameModalOpen && (
@@ -175,21 +202,21 @@ function Account() {
 
       {settings && (
         <div className="modal-backdrop" onClick={() => setSettings(false)}>
-          <div className="modal-card" style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}} onClick={(event) => event.stopPropagation()}>
+          <div className="modal-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} onClick={(event) => event.stopPropagation()}>
             <h3>Settings</h3>
-            
-            <div className="profile-fields" style={{marginBottom: '20px'}}>
-              <button type="button" className="btn password-button" onClick={() => {setNameModalOpen(true); setSettings(false)}}>
+
+            <div className="profile-fields" style={{ marginBottom: '20px' }}>
+              <button type="button" className="btn password-button" onClick={() => { setNameModalOpen(true); setSettings(false) }}>
                 Change Name
               </button>
             </div>
             <div className="profile-fields">
-              <button type="button" className="btn password-button" onClick={() => {setPasswordModalOpen(true); setSettings(false)}}>
+              <button type="button" className="btn password-button" onClick={() => { setPasswordModalOpen(true); setSettings(false) }}>
                 Change password
               </button>
             </div>
             <div className="profile-fields">
-              <button type="button" className="btn password-button" onClick={() => {signOut(); setSettings(false)}}>
+              <button type="button" className="btn password-button" onClick={() => { signOut(); setSettings(false) }}>
                 Log out
               </button>
             </div>

@@ -448,6 +448,8 @@ section {
   color: var(--text);
 }
 
+
+
 @media (max-width: 768px) {
   .menu-list {
     grid-template-columns: 1fr;

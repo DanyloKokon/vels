@@ -67,23 +67,19 @@ const coursesSlise = createSlice(
 const userSlise = createSlice({
     name: 'user',
     initialState: {
-        user: {
-            
-
-        },
+        
+        user: [],
         isLoggined: false,
     },
     reducers: {
-        addXP(state, action) {
-            state.user.xp = (state.user.xp || 0) + action.payload
-            console.log(state.user.xp);
+        
+        setUser(state, action){
+            state.user = action.payload
         },
         setLog(state, action){
             state.isLoggined = action.payload
         },
-        setUser(state, action){
-            state.user = action.payload
-        }
+       
     }
 })
 
